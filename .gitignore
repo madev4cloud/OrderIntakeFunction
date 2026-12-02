@@ -431,3 +431,7 @@ local.settings.json
 # Service Bus emulator secrets (copy .env.sample)
 .env
 
+
+# Azurite local storage
+.azurite/
+
