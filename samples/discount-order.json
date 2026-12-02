@@ -1,0 +1,10 @@
+{
+  "orderId": "8b1d2f0a-6c3e-4f7b-9a12-1e2d3c4b5a69",
+  "customerId": "C-20991",
+  "currency": "GBP",
+  "placedAtUtc": "2026-11-02T10:02:00Z",
+  "lines": [
+    { "sku": "ENG-0001", "quantity": 1 },
+    { "sku": "SPK-0300", "quantity": 3 }
+  ]
+}

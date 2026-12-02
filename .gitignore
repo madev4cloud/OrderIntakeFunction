@@ -424,3 +424,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Azure Functions local settings (copy local.settings.sample.json)
+local.settings.json
+
+# Service Bus emulator secrets (copy .env.sample)
+.env
+

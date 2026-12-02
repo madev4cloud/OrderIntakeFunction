@@ -1,0 +1,10 @@
+{
+  "orderId": "c4e5f6a7-b8c9-4d0e-8f1a-2b3c4d5e6f70",
+  "customerId": "C-10482",
+  "currency": "GBP",
+  "placedAtUtc": "2026-11-02T10:10:00Z",
+  "lines": [
+    { "sku": "BRK-0042", "quantity": 1 },
+    { "sku": "XYZ-0001", "quantity": 4 }
+  ]
+}

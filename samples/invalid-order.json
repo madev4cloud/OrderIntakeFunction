@@ -1,0 +1,9 @@
+{
+  "orderId": "not-a-guid",
+  "customerId": "",
+  "currency": "gb",
+  "placedAtUtc": "2026-11-02T10:05:00Z",
+  "lines": [
+    { "sku": "brk-42", "quantity": 0 }
+  ]
+}

@@ -1,0 +1,38 @@
+# Local Azure Service Bus emulator (+ SQL Server, which the emulator needs for storage).
+# Based on https://learn.microsoft.com/azure/service-bus-messaging/test-locally-with-service-bus-emulator
+# Usage: copy .env.sample to .env, fill in the values, then `docker compose up -d` from this folder.
+name: orderintake-servicebus-emulator
+services:
+  emulator:
+    container_name: servicebus-emulator
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    pull_policy: always
+    volumes:
+      - ./Config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    ports:
+      - "5672:5672"
+      - "5300:5300"
+    environment:
+      SQL_SERVER: mssql
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}"
+      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA in .env}"
+      EMULATOR_HTTP_PORT: 5300
+    depends_on:
+      - mssql
+    networks:
+      sb-emulator:
+        aliases:
+          - sb-emulator
+  mssql:
+    container_name: servicebus-emulator-mssql
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "${ACCEPT_EULA:?Set ACCEPT_EULA in .env}"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}"
+    networks:
+      sb-emulator:
+        aliases:
+          - mssql
+
+networks:
+  sb-emulator:
